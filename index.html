@@ -98,14 +98,14 @@
     }
     .meta { color: var(--muted); font-size: 0.9rem; }
     .hidden-config { display: none; }
-    .grid-3 {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
     label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #0f172a; }
-    select, input[type="number"], textarea {
+    select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #bae6fd;
@@ -179,14 +179,14 @@
 <body>
   <div class="wrap">
     <div class="banner">
-      <strong>Decision Support Only:</strong> AI and weather forecasts can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional decision (target sign-off: <strong>10:30</strong>).
+      <strong>Decision Support Only:</strong> AI and weather models can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional decision (target sign-off: <strong>10:30</strong>).
     </div>
 
     <div class="card">
       <span class="badge-brand">Monthly Promo Planner</span>
       <h1>CoastPromo — Monthly Forecast &amp; Promo Planning Tool</h1>
       <div class="meta">
-        Historical Dataset: <code>coastpromo_summary.json</code> (119,210 bookings) &bull; Live Sheet Sync &bull; Monthly Weather &amp; Season Planning
+        Big Data: <code>coastpromo_summary.json</code> (119,210 bookings) &bull; Live Forecast: Open-Meteo (fetched on each question) &bull; Live Sheet Sync
       </div>
 
       <div class="hidden-config" aria-hidden="true">
@@ -194,7 +194,7 @@
         <input id="proxyUrl" type="text" />
       </div>
 
-      <div class="grid-3">
+      <div class="grid-2">
         <div>
           <label for="targetMonth">Target Planning Month</label>
           <select id="targetMonth">
@@ -213,12 +213,11 @@
           </select>
         </div>
         <div>
-          <label for="monthlyRain">Expected Monthly Peak Rain (mm)</label>
-          <input id="monthlyRain" type="number" step="0.5" value="12" />
-        </div>
-        <div>
-          <label for="monthlyTemp">Expected Monthly Max Temp (°C)</label>
-          <input id="monthlyTemp" type="number" step="0.5" value="15" />
+          <label for="planHorizon">Forecast Window for Monthly Planning</label>
+          <select id="planHorizon">
+            <option value="3" selected>3-Day Live Forecast (api.open-meteo.com)</option>
+            <option value="7">7-Day Live Forecast (api.open-meteo.com)</option>
+          </select>
         </div>
       </div>
 
@@ -242,7 +241,7 @@
 
     <div class="card">
       <h2>AI Planning Summary</h2>
-      <div id="answerBox" class="answer-box">Choose a target month and monthly rain/temperature outlook, then click "Generate Monthly Plan &amp; Ask AI".</div>
+      <div id="answerBox" class="answer-box">Choose a target month and forecast window, then click "Generate Monthly Plan &amp; Ask AI" to fetch live Open-Meteo weather, live Sheet rows, and historical monthly insights.</div>
     </div>
   </div>
 
@@ -286,26 +285,49 @@
       return parseCSV(await res.text());
     }
 
-    function buildMonthlyPlan(rows, summary, month, rainMm, maxTempC) {
+    async function fetchLiveForecast(lat, lon, days) {
+      const safeDays = days === 7 ? 7 : 3;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=precipitation_sum,temperature_2m_max&forecast_days=${safeDays}&timezone=auto`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Open-Meteo error HTTP ${res.status}`);
+      const data = await res.json();
+      const rains = (data.daily?.precipitation_sum || []).map(Number);
+      const temps = (data.daily?.temperature_2m_max || []).map(Number);
+      const dates = data.daily?.time || [];
+      return {
+        dates,
+        maxRain: rains.length ? Number(Math.max(...rains).toFixed(1)) : 0,
+        maxTemp: temps.length ? Number(Math.max(...temps).toFixed(1)) : 0,
+        fetchedAt: new Date().toISOString()
+      };
+    }
+
+    function buildMonthlyPlan(rows, summary, forecasts, month, horizonDays) {
       const segments = summary.segments || {};
       const monthCounts = summary.months || summary.monthly_bookings || {};
       const monthVolume = monthCounts[month] ?? "N/A";
 
-      const items = rows.map(r => {
+      const items = rows.map((r, idx) => {
+        const fc = forecasts[idx];
         const isSeaside = ["yes", "true", "1"].includes(String(r.is_seaside || "").toLowerCase());
         const seg = r.segment || "Resort Hotel";
         const stats = segments[seg] || { cancel_rate: 0.35, p75_adr: 125 };
-        const reqBudget = Number(r.budget_override || r.weekly_promo_budget_eur || 0);
+
+        const hasRainOverride = r.rain_override_mm !== "" && !Number.isNaN(Number(r.rain_override_mm));
+        const hasBudgetOverride = r.budget_override !== "" && !Number.isNaN(Number(r.budget_override));
+
+        const effectiveRainMm = hasRainOverride ? Number(r.rain_override_mm) : fc.maxRain;
+        const reqBudget = hasBudgetOverride ? Number(r.budget_override) : Number(r.weekly_promo_budget_eur || 0);
 
         let promo = "Standard Monthly Push";
-        let rationale = `Balanced outlook (${rainMm} mm rain, ${maxTempC}°C max).`;
+        let rationale = `Moderate outlook for ${month} (${effectiveRainMm} mm peak rain, ${fc.maxTemp}°C max temp).`;
 
-        if (isSeaside && rainMm < 2.0 && maxTempC >= 14.0) {
+        if (isSeaside && effectiveRainMm < 2.0 && fc.maxTemp >= 14.0) {
           promo = "Coastal Escape Push";
-          rationale = `Dry & mild seaside month (${rainMm} mm < 2 mm, ${maxTempC}°C >= 14°C).`;
-        } else if (rainMm >= 5.0) {
+          rationale = `Dry & mild seaside forecast for ${month} (${effectiveRainMm} mm < 2.0 mm, ${fc.maxTemp}°C >= 14°C).`;
+        } else if (effectiveRainMm >= 5.0) {
           promo = "Rain-Safe / Indoor & Value Push";
-          rationale = `Higher rain outlook (${rainMm} mm >= 5 mm); focus on ${r.notes || "indoor & value offers"}.`;
+          rationale = `Wet forecast (${effectiveRainMm} mm >= 5.0 mm); focus on ${r.notes || "indoor & value offers"} in ${month}.`;
         }
 
         return {
@@ -313,6 +335,12 @@
           property_name: r.property_name,
           segment: seg,
           isSeaside,
+          hasRainOverride,
+          hasBudgetOverride,
+          liveMaxRainMm: fc.maxRain,
+          effectiveRainMm,
+          maxTempC: fc.maxTemp,
+          windowDates: fc.dates.join(" to "),
           promo,
           rationale,
           reqBudget,
@@ -333,21 +361,36 @@
         poolLeft -= take;
       }
 
-      return { month, rainMm, maxTempC, monthVolume, items, poolCap: MONTHLY_POOL_EUR, poolRemaining: poolLeft };
+      return {
+        month,
+        horizonDays,
+        monthVolume,
+        fetchedAt: new Date().toLocaleString(),
+        items,
+        poolCap: MONTHLY_POOL_EUR,
+        poolRemaining: poolLeft
+      };
     }
 
     function renderMonthlyPlan(plan) {
       document.getElementById("planMeta").textContent =
-        `Planning for ${plan.month} | Expected rain: ${plan.rainMm} mm | Expected max temp: ${plan.maxTempC}°C | Historical bookings in ${plan.month}: ${plan.monthVolume} | Priority pool left: €${plan.poolRemaining} of €${plan.poolCap}`;
+        `Month: ${plan.month} | Live ${plan.horizonDays}-day Open-Meteo check at ${plan.fetchedAt} | Historical bookings in ${plan.month}: ${plan.monthVolume} | Priority pool left: €${plan.poolRemaining} of €${plan.poolCap}`;
 
       const body = plan.items.map(x => {
         const cls = x.promo === "Coastal Escape Push" ? "pill-coast" : (x.promo.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
+        const rainLabel = x.hasRainOverride
+          ? `<strong>${x.effectiveRainMm} mm</strong> <em>(override; live ${x.liveMaxRainMm} mm)</em>`
+          : `${x.effectiveRainMm} mm <em>(live)</em>`;
+        const budgetLabel = x.hasBudgetOverride
+          ? `€${x.reqBudget} <em>(override)</em>`
+          : `€${x.reqBudget}`;
+
         return `
           <tr>
             <td><strong>${esc(x.property_id)}</strong> — ${esc(x.property_name)}<br><span class="small">${esc(x.segment)}</span></td>
             <td><span class="pill ${cls}">${esc(x.promo)}</span></td>
-            <td>${esc(x.rationale)}</td>
-            <td>Req: €${x.reqBudget}<br><strong>Alloc: €${x.allocBudget}</strong></td>
+            <td>Rain: ${rainLabel}<br>Max Temp: ${x.maxTempC}°C<br><span class="small">Dates: ${esc(x.windowDates)}</span><br>${esc(x.rationale)}</td>
+            <td>Req: ${budgetLabel}<br><strong>Alloc: €${x.allocBudget}</strong></td>
           </tr>
         `;
       }).join("");
@@ -358,7 +401,7 @@
             <tr>
               <th>Property</th>
               <th>Monthly Promo</th>
-              <th>Planning Rationale</th>
+              <th>Live Weather &amp; Rationale</th>
               <th>Budget (€)</th>
             </tr>
           </thead>
@@ -388,14 +431,20 @@
 
     async function runMonthly(useAI) {
       const month = document.getElementById("targetMonth").value;
-      const rainMm = Number(document.getElementById("monthlyRain").value || 0);
-      const maxTempC = Number(document.getElementById("monthlyTemp").value || 0);
+      const horizonDays = Number(document.getElementById("planHorizon").value || 3);
       const question = document.getElementById("questionInput").value.trim();
 
       try {
-        setStatus("Building monthly plan...");
+        setStatus("Fetching live Google Sheet, summary JSON, and Open-Meteo forecasts...");
         const [summary, rows] = await Promise.all([loadSummaryJSON(), loadSheetRows()]);
-        const plan = buildMonthlyPlan(rows, summary, month, rainMm, maxTempC);
+        if (!rows.length) throw new Error("Google Sheet returned 0 rows.");
+
+        const forecasts = [];
+        for (const r of rows) {
+          forecasts.push(await fetchLiveForecast(r.lat, r.lon, horizonDays));
+        }
+
+        const plan = buildMonthlyPlan(rows, summary, forecasts, month, horizonDays);
         renderMonthlyPlan(plan);
 
         if (useAI) {
@@ -404,7 +453,7 @@
           document.getElementById("answerBox").textContent = aiText;
         } else {
           document.getElementById("answerBox").textContent =
-            `Monthly plan for ${month} (${rainMm} mm rain, ${maxTempC}°C max temp) generated.\n\nHuman decision reminder: AI and weather forecasts can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).`;
+            `Monthly plan for ${month} (${horizonDays}-day live Open-Meteo forecast) generated at ${plan.fetchedAt}.\n\nHuman decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).`;
         }
         setStatus("Done.");
       } catch (err) {
