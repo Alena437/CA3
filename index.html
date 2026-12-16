@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoastPromo — Monthly Forecast &amp; Promo Planner</title>
+  <title>CoastPromo — 7-Day Weather, Content &amp; Ad Budget Planner</title>
   <style>
     :root {
-      --bg-overlay: linear-gradient(155deg, rgba(4, 34, 58, 0.76) 0%, rgba(11, 92, 128, 0.56) 45%, rgba(232, 246, 252, 0.92) 100%);
-      --card: rgba(255, 255, 255, 0.93);
+      --bg-overlay: linear-gradient(155deg, rgba(4, 34, 58, 0.78) 0%, rgba(11, 92, 128, 0.58) 45%, rgba(232, 246, 252, 0.93) 100%);
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #0f172a;
       --muted: #334155;
       --accent: #0284c7;
@@ -36,12 +36,12 @@
       background-attachment: fixed;
     }
     .wrap {
-      max-width: 1060px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 28px 16px 64px;
     }
     .banner {
-      background: rgba(255, 251, 235, 0.95);
+      background: rgba(255, 251, 235, 0.96);
       border: 1px solid #f59e0b;
       border-left: 6px solid #ea580c;
       color: #7c2d12;
@@ -50,10 +50,11 @@
       font-size: 0.92rem;
       margin-bottom: 18px;
       backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(4, 24, 40, 0.22);
     }
     .card {
       background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 18px;
       padding: 22px;
       margin-bottom: 18px;
@@ -82,7 +83,7 @@
     }
     h2 {
       margin: 0 0 10px;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       color: #082f49;
       display: flex;
       align-items: center;
@@ -100,9 +101,8 @@
     .hidden-config { display: none; }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
-      margin-top: 12px;
     }
     label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #0f172a; }
     select, textarea {
@@ -114,7 +114,7 @@
       background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
     }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 72px; resize: vertical; }
     .row-actions {
       display: flex;
       flex-wrap: wrap;
@@ -136,7 +136,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.89rem;
+      font-size: 0.86rem;
       margin-top: 10px;
       background: #fff;
       border-radius: 12px;
@@ -144,7 +144,7 @@
     }
     th, td {
       border: 1px solid #e2e8f0;
-      padding: 10px 11px;
+      padding: 9px 10px;
       text-align: left;
       vertical-align: top;
     }
@@ -153,16 +153,18 @@
       color: #082f49;
       font-weight: 700;
     }
+    tr:hover td { background: #f0f9ff; }
     .pill {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      margin-bottom: 3px;
     }
-    .pill-coast { background: var(--ok-bg); color: var(--ok-ink); }
-    .pill-rain { background: var(--warn-bg); color: var(--warn-ink); }
-    .pill-std { background: var(--neutral-bg); color: var(--neutral-ink); }
+    .pill-coast { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #6ee7b7; }
+    .pill-rain { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fcd34d; }
+    .pill-std { background: var(--neutral-bg); color: var(--neutral-ink); border: 1px solid #bae6fd; }
     .answer-box {
       white-space: pre-wrap;
       background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
@@ -172,21 +174,21 @@
       padding: 15px;
       font-size: 0.94rem;
     }
-    .small { font-size: 0.83rem; color: var(--muted); }
+    .small { font-size: 0.82rem; color: var(--muted); }
     .error { color: #b91c1c; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="banner">
-      <strong>Decision Support Only:</strong> AI and weather models can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional decision (target sign-off: <strong>10:30</strong>).
+      <strong>Decision Support Only:</strong> AI and weather forecasts can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional and ad-spend decision (target sign-off: <strong>10:30</strong>). Note: Google Sheet property rows and budgets are fictional demo data for this assignment.
     </div>
 
     <div class="card">
-      <span class="badge-brand">Monthly Promo Planner</span>
-      <h1>CoastPromo — Monthly Forecast &amp; Promo Planning Tool</h1>
+      <span class="badge-brand">7-Day Advance Staging &amp; Daily Budget</span>
+      <h1>CoastPromo — Daily &amp; Weekly Content, Ad &amp; Budget Planner</h1>
       <div class="meta">
-        Big Data: <code>coastpromo_summary.json</code> (119,210 bookings) &bull; Live Forecast: Open-Meteo (fetched on each question) &bull; Live Sheet Sync
+        Big Data: <code>coastpromo_summary.json</code> (119,210 bookings) &bull; Live 7-Day Forecast: Open-Meteo (fetched per question) &bull; Live Sheet Sync
       </div>
 
       <div class="hidden-config" aria-hidden="true">
@@ -194,65 +196,69 @@
         <input id="proxyUrl" type="text" />
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-top: 12px;">
         <div>
-          <label for="targetMonth">Target Planning Month</label>
-          <select id="targetMonth">
-            <option value="January">January</option>
-            <option value="February">February</option>
-            <option value="March">March</option>
-            <option value="April">April</option>
-            <option value="May">May</option>
-            <option value="June">June</option>
-            <option value="July">July</option>
-            <option value="August">August</option>
-            <option value="September">September</option>
-            <option value="October">October</option>
-            <option value="November">November</option>
-            <option value="December" selected>December</option>
+          <label for="sampleQ">Quick Planning Prompts</label>
+          <select id="sampleQ">
+            <option value="">-- Choose a planning prompt or type your own below --</option>
+            <option value="Build our 7-day daily promo schedule, post/ad angles, and daily budget split across all properties.">1. Full 7-day daily schedule, posts/ads &amp; daily budget split</option>
+            <option value="Which days this week should we pre-schedule Coastal Escape posts vs Rain-Safe ads, and why?">2. Pre-schedule vs rain-safe ad timing across the 7-day forecast</option>
+            <option value="Why is Atlantic Cove Resort at its current daily recommendation and budget?">3. Single-property check: Atlantic Cove Resort</option>
+            <option value="Compare Resort Hotel vs City Hotel cancellation rates and peak booking months from the historical dataset.">4. Big-data comparison: Resort vs City cancellation &amp; peak months</option>
+            <option value="Should we sign a new vendor contract or resolve a staff HR grievance today?">5. Out-of-scope question test</option>
           </select>
         </div>
         <div>
-          <label for="planHorizon">Forecast Window for Monthly Planning</label>
-          <select id="planHorizon">
-            <option value="3" selected>3-Day Live Forecast (api.open-meteo.com)</option>
-            <option value="7">7-Day Live Forecast (api.open-meteo.com)</option>
+          <label for="propertyFilter">Property View Filter</label>
+          <select id="propertyFilter">
+            <option value="ALL" selected>All Properties (Full 7-Day Rollup)</option>
           </select>
         </div>
       </div>
 
       <div style="margin-top: 12px;">
         <label for="questionInput">Planning Question</label>
-        <textarea id="questionInput">How should we plan promotions and monthly budget for this month across our properties?</textarea>
+        <textarea id="questionInput">Build our 7-day daily promo schedule, post/ad angles, and daily budget split across all properties.</textarea>
       </div>
 
       <div class="row-actions">
-        <button class="btn-primary" id="btnAsk">Generate Monthly Plan &amp; Ask AI</button>
-        <button class="btn-secondary" id="btnRulesOnly">Plan Rules Only (No AI)</button>
+        <button class="btn-primary" id="btnAsk">Generate 7-Day Plan &amp; Ask AI</button>
+        <button class="btn-secondary" id="btnRulesOnly">Compute Plan Only (No AI)</button>
         <span id="statusText" class="small"></span>
       </div>
     </div>
 
     <div class="card">
-      <h2>Monthly Promo Plan</h2>
-      <div id="planMeta" class="small">No monthly plan generated yet.</div>
-      <div id="tableWrap" class="table-scroll"></div>
+      <h2>Property Weekly Summary &amp; Priority Pool Allocation</h2>
+      <div id="runMeta" class="small">No 7-day plan generated yet.</div>
+      <div id="poolSummary" class="meta" style="margin-top: 6px;"></div>
+      <div id="summaryTableWrap" class="table-scroll"></div>
     </div>
 
     <div class="card">
-      <h2>AI Planning Summary</h2>
-      <div id="answerBox" class="answer-box">Choose a target month and forecast window, then click "Generate Monthly Plan &amp; Ask AI" to fetch live Open-Meteo weather, live Sheet rows, and historical monthly insights.</div>
+      <h2>Day-by-Day Content, Small Ad &amp; Daily Budget Schedule (7-Day Horizon)</h2>
+      <div id="dailyTableWrap" class="table-scroll"></div>
+    </div>
+
+    <div class="card">
+      <h2>AI Planning &amp; Execution Notes</h2>
+      <div id="answerBox" class="answer-box">Click "Generate 7-Day Plan &amp; Ask AI" to fetch live 7-day Open-Meteo forecasts, read your Google Sheet rows/overrides, and generate daily content, small-ad, and budget plans.</div>
     </div>
   </div>
 
   <script>
-    const MONTHLY_POOL_EUR = 2500;
+    const PRIORITY_POOL_CAP_EUR = 2500;
+    const FORECAST_DAYS = 7;
     const MODEL_NAME = "gemini-3.5-flash-lite";
     const DEFAULT_SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdSqXzPcUYaiJtNxMo7jyf9A159i3BrJ8DDnXHHGwRqIJ9TUY1vs_0A6ULGzxEImnhC2w4nyZLTjCV/pub?gid=49409530&single=true&output=csv";
     const DEFAULT_PROXY_URL = "https://coastpromo-ai.alona-852.workers.dev";
 
     document.getElementById("sheetUrl").value = DEFAULT_SHEET_CSV;
     document.getElementById("proxyUrl").value = DEFAULT_PROXY_URL;
+
+    document.getElementById("sampleQ").addEventListener("change", (e) => {
+      if (e.target.value) document.getElementById("questionInput").value = e.target.value;
+    });
 
     function setStatus(msg, isErr = false) {
       const el = document.getElementById("statusText");
@@ -263,151 +269,323 @@
     function parseCSV(text) {
       const lines = text.trim().split(/\r?\n/).filter(Boolean);
       if (lines.length < 2) return [];
-      const headers = lines[0].split(",").map(h => h.trim());
+      const headers = splitCSVLine(lines[0]).map(h => h.trim());
       return lines.slice(1).map(line => {
-        const vals = line.split(",");
+        const vals = splitCSVLine(line);
         const obj = {};
         headers.forEach((h, i) => { obj[h] = (vals[i] ?? "").trim(); });
         return obj;
       });
     }
 
+    function splitCSVLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+
     async function loadSummaryJSON() {
       const res = await fetch("./coastpromo_summary.json?t=" + Date.now());
-      if (!res.ok) throw new Error("Failed to load coastpromo_summary.json");
+      if (!res.ok) throw new Error("Failed to load coastpromo_summary.json (HTTP " + res.status + ")");
       return await res.json();
     }
 
     async function loadSheetRows() {
       const sep = DEFAULT_SHEET_CSV.includes("?") ? "&" : "?";
       const res = await fetch(`${DEFAULT_SHEET_CSV}${sep}t=${Date.now()}`);
-      if (!res.ok) throw new Error("Failed to load Google Sheet CSV");
+      if (!res.ok) throw new Error("Failed to fetch Google Sheet CSV (HTTP " + res.status + ")");
       return parseCSV(await res.text());
     }
 
-    async function fetchLiveForecast(lat, lon, days) {
-      const safeDays = days === 7 ? 7 : 3;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=precipitation_sum,temperature_2m_max&forecast_days=${safeDays}&timezone=auto`;
+    async function fetchForecast7Day(lat, lon) {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=precipitation_sum,temperature_2m_max&forecast_days=${FORECAST_DAYS}&timezone=auto`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Open-Meteo error HTTP ${res.status}`);
       const data = await res.json();
+      const dates = data.daily?.time || [];
       const rains = (data.daily?.precipitation_sum || []).map(Number);
       const temps = (data.daily?.temperature_2m_max || []).map(Number);
-      const dates = data.daily?.time || [];
+
+      const days = dates.map((dateStr, i) => ({
+        date: dateStr,
+        rainMm: Number((rains[i] ?? 0).toFixed(1)),
+        maxTempC: Number((temps[i] ?? 0).toFixed(1))
+      }));
+
       return {
+        days,
         dates,
-        maxRain: rains.length ? Number(Math.max(...rains).toFixed(1)) : 0,
-        maxTemp: temps.length ? Number(Math.max(...temps).toFixed(1)) : 0,
+        maxRain: days.length ? Number(Math.max(...days.map(d => d.rainMm)).toFixed(1)) : 0,
+        maxTemp: days.length ? Number(Math.max(...days.map(d => d.maxTempC)).toFixed(1)) : 0,
         fetchedAt: new Date().toISOString()
       };
     }
 
-    function buildMonthlyPlan(rows, summary, forecasts, month, horizonDays) {
-      const segments = summary.segments || {};
-      const monthCounts = summary.months || summary.monthly_bookings || {};
-      const monthVolume = monthCounts[month] ?? "N/A";
+    function classifyDay(isSeaside, rainMm, maxTempC, notes, dayIndex) {
+      const stagePrefix = dayIndex <= 2 ? "Ready to publish / boost now" : "Draft & pre-stage in advance";
+      if (isSeaside && rainMm < 2.0 && maxTempC >= 14.0) {
+        return {
+          mode: "Coastal Escape Push",
+          stageAction: `${stagePrefix} — sunlit beach/terrace post + geo-targeted small getaway ad`,
+          postAngle: `Sun & sea escape (${maxTempC}°C, ${rainMm} mm rain): coastal views, outdoor dining & weekend break hook.`
+        };
+      }
+      if (rainMm >= 5.0) {
+        return {
+          mode: "Rain-Safe / Indoor & Value Push",
+          stageAction: `${stagePrefix} — indoor comfort post + flexible/value small ad (${notes || "spa, lounge & dining"})`,
+          postAngle: `Cosy rain-proof stay (${rainMm} mm rain): ${notes || "indoor amenities, warm dining & flexible booking"} angle.`
+        };
+      }
+      return {
+        mode: "Standard Campaign",
+        stageAction: `${stagePrefix} — steady brand post + evergreen small ad`,
+        postAngle: `Balanced stay highlight (${rainMm} mm rain, ${maxTempC}°C): signature hospitality & local itinerary.`
+      };
+    }
 
-      const items = rows.map((r, idx) => {
+    function buildSevenDayPlan(rows, summary, forecasts) {
+      const segments = summary.segments || {};
+
+      const properties = rows.map((r, idx) => {
+        const segKey = r.segment || "Resort Hotel";
+        const segStats = segments[segKey] || { cancel_rate: 0.35, avg_adr: 100, p75_adr: 125, avg_lead_time: 100 };
         const fc = forecasts[idx];
         const isSeaside = ["yes", "true", "1"].includes(String(r.is_seaside || "").toLowerCase());
-        const seg = r.segment || "Resort Hotel";
-        const stats = segments[seg] || { cancel_rate: 0.35, p75_adr: 125 };
 
         const hasRainOverride = r.rain_override_mm !== "" && !Number.isNaN(Number(r.rain_override_mm));
         const hasBudgetOverride = r.budget_override !== "" && !Number.isNaN(Number(r.budget_override));
 
-        const effectiveRainMm = hasRainOverride ? Number(r.rain_override_mm) : fc.maxRain;
-        const reqBudget = hasBudgetOverride ? Number(r.budget_override) : Number(r.weekly_promo_budget_eur || 0);
+        const effectivePeakRain = hasRainOverride ? Number(r.rain_override_mm) : fc.maxRain;
+        const requestedWeeklyBudget = hasBudgetOverride ? Number(r.budget_override) : Number(r.weekly_promo_budget_eur || 0);
 
-        let promo = "Standard Monthly Push";
-        let rationale = `Moderate outlook for ${month} (${effectiveRainMm} mm peak rain, ${fc.maxTemp}°C max temp).`;
-
-        if (isSeaside && effectiveRainMm < 2.0 && fc.maxTemp >= 14.0) {
-          promo = "Coastal Escape Push";
-          rationale = `Dry & mild seaside forecast for ${month} (${effectiveRainMm} mm < 2.0 mm, ${fc.maxTemp}°C >= 14°C).`;
-        } else if (effectiveRainMm >= 5.0) {
-          promo = "Rain-Safe / Indoor & Value Push";
-          rationale = `Wet forecast (${effectiveRainMm} mm >= 5.0 mm); focus on ${r.notes || "indoor & value offers"} in ${month}.`;
+        let weeklyMode = "Standard Campaign";
+        let reason = "";
+        if (isSeaside && effectivePeakRain < 2.0 && fc.maxTemp >= 14.0) {
+          weeklyMode = "Coastal Escape Push";
+          reason = `Seaside with dry/mild 7-day peak (${effectivePeakRain} mm < 2.0 mm, max ${fc.maxTemp}°C >= 14°C).`;
+        } else if (effectivePeakRain >= 5.0) {
+          weeklyMode = "Rain-Safe / Indoor & Value Push";
+          reason = `Wet 7-day outlook (peak ${effectivePeakRain} mm >= 5.0 mm); lead with ${r.notes || "indoor/value messaging"}.`;
+        } else {
+          weeklyMode = "Standard Campaign";
+          reason = `Mixed/moderate 7-day outlook (peak ${effectivePeakRain} mm, max ${fc.maxTemp}°C).`;
         }
+
+        const dayCount = fc.days.length || FORECAST_DAYS;
+        const dailyBaseReq = Number((requestedWeeklyBudget / dayCount).toFixed(2));
+
+        const dailySchedule = fc.days.map((d, dIdx) => {
+          const dayRain = hasRainOverride && dIdx === 0 ? Number(r.rain_override_mm) : d.rainMm;
+          const info = classifyDay(isSeaside, dayRain, d.maxTempC, r.notes || "", dIdx);
+          return {
+            property_id: r.property_id,
+            property_name: r.property_name,
+            dayNumber: dIdx + 1,
+            date: d.date,
+            rainMm: dayRain,
+            maxTempC: d.maxTempC,
+            mode: info.mode,
+            stageAction: info.stageAction,
+            postAngle: info.postAngle,
+            dailyReqEur: dailyBaseReq,
+            dailyAllocEur: 0
+          };
+        });
 
         return {
           property_id: r.property_id,
           property_name: r.property_name,
-          segment: seg,
-          isSeaside,
+          segment: segKey,
+          is_seaside: isSeaside ? "yes" : "no",
+          notes: r.notes || "",
           hasRainOverride,
           hasBudgetOverride,
           liveMaxRainMm: fc.maxRain,
-          effectiveRainMm,
+          effectivePeakRain,
           maxTempC: fc.maxTemp,
-          windowDates: fc.dates.join(" to "),
-          promo,
-          rationale,
-          reqBudget,
-          allocBudget: 0,
-          cancelRate: Number(stats.cancel_rate || 0)
+          windowDates: fc.dates.length ? `${fc.dates[0]} to ${fc.dates[fc.dates.length - 1]}` : "",
+          cancelRate: Number(segStats.cancel_rate),
+          p75Adr: Number(segStats.p75_adr),
+          requestedWeeklyBudget,
+          allocatedWeeklyBudget: 0,
+          allocationNote: "Not drawing from Coastal Escape priority pool",
+          weeklyMode,
+          reason,
+          dailySchedule
         };
       });
 
-      let poolLeft = MONTHLY_POOL_EUR;
-      const eligible = items
-        .filter(x => x.promo === "Coastal Escape Push")
-        .sort((a, b) => a.cancelRate - b.cancelRate || b.reqBudget - a.reqBudget);
+      let remainingPool = PRIORITY_POOL_CAP_EUR;
+      const coastalProps = properties
+        .filter(p => p.weeklyMode === "Coastal Escape Push")
+        .sort((a, b) => {
+          if (a.cancelRate !== b.cancelRate) return a.cancelRate - b.cancelRate;
+          if (b.requestedWeeklyBudget !== a.requestedWeeklyBudget) return b.requestedWeeklyBudget - a.requestedWeeklyBudget;
+          return String(a.property_id).localeCompare(String(b.property_id));
+        });
 
-      for (const item of eligible) {
-        if (poolLeft <= 0) break;
-        const take = Math.min(item.reqBudget, poolLeft);
-        item.allocBudget = take;
-        poolLeft -= take;
+      for (const prop of coastalProps) {
+        if (remainingPool <= 0) {
+          prop.allocatedWeeklyBudget = 0;
+          prop.allocationNote = "Priority pool exhausted (€0 left of €2,500 cap)";
+        } else if (prop.requestedWeeklyBudget <= remainingPool) {
+          prop.allocatedWeeklyBudget = prop.requestedWeeklyBudget;
+          remainingPool -= prop.requestedWeeklyBudget;
+          prop.allocationNote = `Funded in full across 7 days (€${remainingPool} pool left)`;
+        } else {
+          prop.allocatedWeeklyBudget = Number(remainingPool.toFixed(2));
+          remainingPool = 0;
+          prop.allocationNote = "Partially funded from remaining pool";
+        }
+
+        const perDayAlloc = Number((prop.allocatedWeeklyBudget / (prop.dailySchedule.length || 7)).toFixed(2));
+        prop.dailySchedule.forEach((slot, idx) => {
+          if (idx < prop.dailySchedule.length - 1) {
+            slot.dailyAllocEur = perDayAlloc;
+          } else {
+            const usedSoFar = perDayAlloc * (prop.dailySchedule.length - 1);
+            slot.dailyAllocEur = Number(Math.max(0, prop.allocatedWeeklyBudget - usedSoFar).toFixed(2));
+          }
+        });
       }
 
+      const flatDaily = properties.flatMap(p => p.dailySchedule);
+
       return {
-        month,
-        horizonDays,
-        monthVolume,
-        fetchedAt: new Date().toLocaleString(),
-        items,
-        poolCap: MONTHLY_POOL_EUR,
-        poolRemaining: poolLeft
+        properties,
+        flatDaily,
+        poolCapEur: PRIORITY_POOL_CAP_EUR,
+        poolUsedEur: Number((PRIORITY_POOL_CAP_EUR - remainingPool).toFixed(2)),
+        poolRemainingEur: Number(remainingPool.toFixed(2))
       };
     }
 
-    function renderMonthlyPlan(plan) {
-      document.getElementById("planMeta").textContent =
-        `Month: ${plan.month} | Live ${plan.horizonDays}-day Open-Meteo check at ${plan.fetchedAt} | Historical bookings in ${plan.month}: ${plan.monthVolume} | Priority pool left: €${plan.poolRemaining} of €${plan.poolCap}`;
+    function syncPropertyFilter(properties) {
+      const sel = document.getElementById("propertyFilter");
+      const prev = sel.value || "ALL";
+      sel.innerHTML = `<option value="ALL">All Properties (Full 7-Day Rollup)</option>` +
+        properties.map(p => `<option value="${esc(p.property_id)}">${esc(p.property_id)} — ${esc(p.property_name)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
 
-      const body = plan.items.map(x => {
-        const cls = x.promo === "Coastal Escape Push" ? "pill-coast" : (x.promo.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
-        const rainLabel = x.hasRainOverride
-          ? `<strong>${x.effectiveRainMm} mm</strong> <em>(override; live ${x.liveMaxRainMm} mm)</em>`
-          : `${x.effectiveRainMm} mm <em>(live)</em>`;
-        const budgetLabel = x.hasBudgetOverride
-          ? `€${x.reqBudget} <em>(override)</em>`
-          : `€${x.reqBudget}`;
+    function renderPlan(plan) {
+      syncPropertyFilter(plan.properties);
+      const filterVal = document.getElementById("propertyFilter").value || "ALL";
+      const visibleProps = filterVal === "ALL"
+        ? plan.properties
+        : plan.properties.filter(p => p.property_id === filterVal);
+
+      document.getElementById("runMeta").textContent =
+        `Generated 7-day plan at ${new Date().toLocaleString()} (Live Sheet CSV + Open-Meteo 7-day forecast + coastpromo_summary.json).`;
+
+      document.getElementById("poolSummary").innerHTML =
+        `<strong>Weekly Priority Pool (€${plan.poolCapEur}):</strong> €${plan.poolUsedEur} allocated &bull; €${plan.poolRemainingEur} remaining &bull; Tie-break: lower historical cancellation rate, then higher requested budget.`;
+
+      const sumRows = visibleProps.map(p => {
+        const pillClass = p.weeklyMode === "Coastal Escape Push"
+          ? "pill-coast"
+          : (p.weeklyMode.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
+        const rainLabel = p.hasRainOverride
+          ? `<strong>${p.effectivePeakRain} mm</strong> <em>(override; live peak ${p.liveMaxRainMm} mm)</em>`
+          : `${p.effectivePeakRain} mm peak <em>(live)</em>`;
+        const budgetLabel = p.hasBudgetOverride
+          ? `€${p.requestedWeeklyBudget} <em>(override)</em>`
+          : `€${p.requestedWeeklyBudget}`;
 
         return `
           <tr>
-            <td><strong>${esc(x.property_id)}</strong> — ${esc(x.property_name)}<br><span class="small">${esc(x.segment)}</span></td>
-            <td><span class="pill ${cls}">${esc(x.promo)}</span></td>
-            <td>Rain: ${rainLabel}<br>Max Temp: ${x.maxTempC}°C<br><span class="small">Dates: ${esc(x.windowDates)}</span><br>${esc(x.rationale)}</td>
-            <td>Req: ${budgetLabel}<br><strong>Alloc: €${x.allocBudget}</strong></td>
+            <td><strong>${esc(p.property_id)}</strong> — ${esc(p.property_name)}<br><span class="small">${esc(p.segment)} &bull; seaside: ${p.is_seaside}</span></td>
+            <td><span class="pill ${pillClass}">${esc(p.weeklyMode)}</span><br><span class="small">${esc(p.reason)}</span></td>
+            <td>Peak Rain: ${rainLabel}<br>Max Temp: ${p.maxTempC}°C<br><span class="small">Window: ${esc(p.windowDates)}</span></td>
+            <td>7-Day Req: ${budgetLabel}<br><strong>7-Day Alloc: €${p.allocatedWeeklyBudget}</strong><br><span class="small">${esc(p.allocationNote)}</span></td>
           </tr>
         `;
       }).join("");
 
-      document.getElementById("tableWrap").innerHTML = `
+      document.getElementById("summaryTableWrap").innerHTML = `
         <table>
           <thead>
             <tr>
               <th>Property</th>
-              <th>Monthly Promo</th>
-              <th>Live Weather &amp; Rationale</th>
-              <th>Budget (€)</th>
+              <th>Weekly Mode &amp; Rule Basis</th>
+              <th>7-Day Weather Window</th>
+              <th>7-Day Budget (€)</th>
             </tr>
           </thead>
-          <tbody>${body}</tbody>
+          <tbody>${sumRows}</tbody>
         </table>
       `;
+
+      const visibleDaily = plan.flatDaily.filter(d => filterVal === "ALL" || d.property_id === filterVal);
+      const dailyRows = visibleDaily.map(d => {
+        const pillClass = d.mode === "Coastal Escape Push"
+          ? "pill-coast"
+          : (d.mode.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
+        return `
+          <tr>
+            <td><strong>Day ${d.dayNumber}</strong> (${esc(d.date)})<br><span class="small">${esc(d.property_id)} — ${esc(d.property_name)}</span></td>
+            <td>${d.rainMm} mm rain &bull; ${d.maxTempC}°C max</td>
+            <td><span class="pill ${pillClass}">${esc(d.mode)}</span><br><span class="small">${esc(d.stageAction)}</span></td>
+            <td>${esc(d.postAngle)}</td>
+            <td>Req: €${d.dailyReqEur.toFixed(2)}<br><strong>Alloc: €${d.dailyAllocEur.toFixed(2)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("dailyTableWrap").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Day &amp; Property</th>
+              <th>Daily Forecast</th>
+              <th>Action &amp; Advance Staging</th>
+              <th>Post &amp; Small Ad Angle</th>
+              <th>Daily Budget</th>
+            </tr>
+          </thead>
+          <tbody>${dailyRows}</tbody>
+        </table>
+      `;
+    }
+
+    function formatDeterministicAnswer(question, plan, summary) {
+      const q = question.toLowerCase();
+      const outOfScopeKeywords = ["contract", "vendor", "hr", "staff", "salary", "legal", "lawsuit", "insurance", "complaint", "room rate", "revenue management"];
+      if (outOfScopeKeywords.some(k => q.includes(k))) {
+        return [
+          "OUT OF SCOPE NOTICE: Questions about vendor contracts, HR/staffing, legal/insurance matters, individual guest complaints, or room pricing/revenue management are outside CoastPromo's scope and should be routed to the appropriate department (Procurement, HR, Legal, Guest Relations, or Revenue Management).",
+          "",
+          "Human decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30)."
+        ].join("\n");
+      }
+
+      const lines = [
+        `Question: ${question}`,
+        `Sources: Live Google Sheet CSV, Open-Meteo 7-day forecast API, and coastpromo_summary.json (${summary.rows_after_filter} filtered hotel bookings).`,
+        `Weekly Priority Pool (€${plan.poolCapEur}): €${plan.poolUsedEur} allocated, €${plan.poolRemainingEur} remaining.`,
+        ""
+      ];
+      for (const p of plan.properties) {
+        lines.push(`- ${p.property_id} ${p.property_name}: ${p.weeklyMode} | 7-Day Req €${p.requestedWeeklyBudget}, Alloc €${p.allocatedWeeklyBudget} | ${p.reason}`);
+      }
+      lines.push("");
+      lines.push("Human decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).");
+      return lines.join("\n");
     }
 
     async function askAI(question, plan, summary) {
@@ -429,31 +607,32 @@
       return data.answer || data.text || raw;
     }
 
-    async function runMonthly(useAI) {
-      const month = document.getElementById("targetMonth").value;
-      const horizonDays = Number(document.getElementById("planHorizon").value || 3);
+    async function runSevenDayPlan(useAI) {
       const question = document.getElementById("questionInput").value.trim();
+      if (!question) {
+        setStatus("Please enter a planning question.", true);
+        return;
+      }
 
       try {
-        setStatus("Fetching live Google Sheet, summary JSON, and Open-Meteo forecasts...");
+        setStatus("Fetching live Google Sheet CSV, summary JSON, and 7-day Open-Meteo forecasts...");
         const [summary, rows] = await Promise.all([loadSummaryJSON(), loadSheetRows()]);
         if (!rows.length) throw new Error("Google Sheet returned 0 rows.");
 
         const forecasts = [];
         for (const r of rows) {
-          forecasts.push(await fetchLiveForecast(r.lat, r.lon, horizonDays));
+          forecasts.push(await fetchForecast7Day(r.lat, r.lon));
         }
 
-        const plan = buildMonthlyPlan(rows, summary, forecasts, month, horizonDays);
-        renderMonthlyPlan(plan);
+        const plan = buildSevenDayPlan(rows, summary, forecasts);
+        renderPlan(plan);
 
         if (useAI) {
-          setStatus("Asking AI...");
+          setStatus("Calling AI explanation layer...");
           const aiText = await askAI(question, plan, summary);
           document.getElementById("answerBox").textContent = aiText;
         } else {
-          document.getElementById("answerBox").textContent =
-            `Monthly plan for ${month} (${horizonDays}-day live Open-Meteo forecast) generated at ${plan.fetchedAt}.\n\nHuman decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).`;
+          document.getElementById("answerBox").textContent = formatDeterministicAnswer(question, plan, summary);
         }
         setStatus("Done.");
       } catch (err) {
@@ -466,8 +645,18 @@
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    document.getElementById("btnAsk").addEventListener("click", () => runMonthly(true));
-    document.getElementById("btnRulesOnly").addEventListener("click", () => runMonthly(false));
+    document.getElementById("propertyFilter").addEventListener("change", () => {
+      if (window.__lastPlan) renderPlan(window.__lastPlan);
+    });
+
+    const origRenderPlan = renderPlan;
+    renderPlan = function(plan) {
+      window.__lastPlan = plan;
+      origRenderPlan(plan);
+    };
+
+    document.getElementById("btnAsk").addEventListener("click", () => runSevenDayPlan(true));
+    document.getElementById("btnRulesOnly").addEventListener("click", () => runSevenDayPlan(false));
   </script>
 </body>
 </html>
