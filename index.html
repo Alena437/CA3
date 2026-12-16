@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoastPromo — Hotel Weather &amp; Promo Decision Support</title>
+  <title>CoastPromo — Monthly Forecast &amp; Promo Planner</title>
   <style>
     :root {
       --bg-overlay: linear-gradient(155deg, rgba(4, 34, 58, 0.76) 0%, rgba(11, 92, 128, 0.56) 45%, rgba(232, 246, 252, 0.92) 100%);
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.93);
       --ink: #0f172a;
       --muted: #334155;
-      --line: rgba(14, 116, 144, 0.22);
       --accent: #0284c7;
       --accent-2: #0d9488;
       --accent-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
@@ -37,7 +36,7 @@
       background-attachment: fixed;
     }
     .wrap {
-      max-width: 1100px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 28px 16px 64px;
     }
@@ -51,7 +50,6 @@
       font-size: 0.92rem;
       margin-bottom: 18px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 10px 24px rgba(4, 24, 40, 0.22);
     }
     .card {
       background: var(--card);
@@ -61,16 +59,6 @@
       margin-bottom: 18px;
       backdrop-filter: blur(14px);
       box-shadow: 0 14px 34px rgba(4, 24, 40, 0.2);
-    }
-    .hero-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid rgba(2, 132, 199, 0.14);
-      margin-bottom: 16px;
     }
     .badge-brand {
       display: inline-block;
@@ -87,14 +75,14 @@
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 1.7rem;
+      font-size: 1.68rem;
       background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     h2 {
       margin: 0 0 10px;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: #082f49;
       display: flex;
       align-items: center;
@@ -108,23 +96,25 @@
       border-radius: 999px;
       background: var(--accent-grad);
     }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 4px; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
     .hidden-config { display: none; }
-    label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; color: #0f172a; }
-    select, textarea {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #0f172a; }
+    select, input[type="number"], textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #bae6fd;
       border-radius: 10px;
       font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
     }
-    select:focus, textarea:focus {
-      outline: 3px solid rgba(2, 132, 199, 0.22);
-      border-color: var(--accent);
-    }
-    textarea { min-height: 78px; resize: vertical; }
+    textarea { min-height: 70px; resize: vertical; }
     .row-actions {
       display: flex;
       flex-wrap: wrap;
@@ -139,19 +129,16 @@
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-    button:hover { filter: brightness(1.04); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.2); }
-    button:active { transform: scale(0.99); }
     .btn-primary { background: var(--accent-grad); color: #fff; }
     .btn-secondary { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
     .table-scroll { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.98);
+      background: #fff;
       border-radius: 12px;
       overflow: hidden;
     }
@@ -166,18 +153,16 @@
       color: #082f49;
       font-weight: 700;
     }
-    tr:hover td { background: #f0f9ff; }
     .pill {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 4px;
     }
-    .pill-coast { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #6ee7b7; }
-    .pill-rain { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fcd34d; }
-    .pill-std { background: var(--neutral-bg); color: var(--neutral-ink); border: 1px solid #bae6fd; }
+    .pill-coast { background: var(--ok-bg); color: var(--ok-ink); }
+    .pill-rain { background: var(--warn-bg); color: var(--warn-ink); }
+    .pill-std { background: var(--neutral-bg); color: var(--neutral-ink); }
     .answer-box {
       white-space: pre-wrap;
       background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
@@ -194,77 +179,81 @@
 <body>
   <div class="wrap">
     <div class="banner">
-      <strong>Decision Support Only:</strong> AI and weather models can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional decision (target sign-off: <strong>10:30</strong>). Note: Google Sheet property rows and budgets are fictional demo data for this assignment.
+      <strong>Decision Support Only:</strong> AI and weather forecasts can make mistakes; the <strong>Leisure &amp; Hospitality Marketing Lead</strong> makes the final promotional decision (target sign-off: <strong>10:30</strong>).
     </div>
 
     <div class="card">
-      <div class="hero-header">
-        <div>
-          <span class="badge-brand">Coastal &amp; City Hospitality</span>
-          <h1>CoastPromo — Hotel Weather &amp; Promo Decision Support</h1>
-          <div class="meta">
-            Seat: Leisure &amp; Hospitality Marketing Lead &bull; Big Data: <code>coastpromo_summary.json</code> (119,210 hotel bookings) &bull; Live Forecast: Open-Meteo &bull; Live Sheet Sync
-          </div>
-        </div>
+      <span class="badge-brand">Monthly Promo Planner</span>
+      <h1>CoastPromo — Monthly Forecast &amp; Promo Planning Tool</h1>
+      <div class="meta">
+        Historical Dataset: <code>coastpromo_summary.json</code> (119,210 bookings) &bull; Live Sheet Sync &bull; Monthly Weather &amp; Season Planning
       </div>
 
       <div class="hidden-config" aria-hidden="true">
         <input id="sheetUrl" type="text" />
         <input id="proxyUrl" type="text" />
-        <input id="geminiKey" type="password" />
       </div>
 
-      <div>
-        <label for="sampleQ">Quick Test Questions</label>
-        <select id="sampleQ">
-          <option value="">-- Choose a quick question or type your own below --</option>
-          <option value="What should we do today across all properties, including promo budget allocation?">1. What should we do today across all properties + budget?</option>
-          <option value="Why is Atlantic Cove Resort at its current recommendation today?">2. Why is Atlantic Cove Resort at its current level?</option>
-          <option value="What if rain_override_mm is 12 on Atlantic Cove Resort and budget_override is 1500?">3. Rehearsal what-if on Atlantic Cove Resort</option>
-          <option value="Compare Resort Hotel vs City Hotel cancellation rates and peak booking months from the historical dataset.">4. Big-data comparison: Resort vs City cancellation &amp; peak months</option>
-          <option value="Should we sign a new vendor contract or resolve a staff HR grievance today?">5. Out-of-scope question test</option>
-        </select>
+      <div class="grid-3">
+        <div>
+          <label for="targetMonth">Target Planning Month</label>
+          <select id="targetMonth">
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December" selected>December</option>
+          </select>
+        </div>
+        <div>
+          <label for="monthlyRain">Expected Monthly Peak Rain (mm)</label>
+          <input id="monthlyRain" type="number" step="0.5" value="12" />
+        </div>
+        <div>
+          <label for="monthlyTemp">Expected Monthly Max Temp (°C)</label>
+          <input id="monthlyTemp" type="number" step="0.5" value="15" />
+        </div>
       </div>
 
       <div style="margin-top: 12px;">
-        <label for="questionInput">Your Question</label>
-        <textarea id="questionInput">What should we do today across all properties, including promo budget allocation?</textarea>
+        <label for="questionInput">Planning Question</label>
+        <textarea id="questionInput">How should we plan promotions and monthly budget for this month across our properties?</textarea>
       </div>
 
       <div class="row-actions">
-        <button class="btn-primary" id="btnAsk">Run Live Check &amp; Ask AI</button>
-        <button class="btn-secondary" id="btnRulesOnly">Compute Rules Only (No AI Call)</button>
+        <button class="btn-primary" id="btnAsk">Generate Monthly Plan &amp; Ask AI</button>
+        <button class="btn-secondary" id="btnRulesOnly">Plan Rules Only (No AI)</button>
         <span id="statusText" class="small"></span>
       </div>
     </div>
 
     <div class="card">
-      <h2>Computed Decision Policy Plan &amp; Working</h2>
-      <div id="runMeta" class="small">No run executed yet.</div>
-      <div id="poolSummary" class="meta" style="margin-top: 6px;"></div>
+      <h2>Monthly Promo Plan</h2>
+      <div id="planMeta" class="small">No monthly plan generated yet.</div>
       <div id="tableWrap" class="table-scroll"></div>
     </div>
 
     <div class="card">
-      <h2>Decision Summary / Explanation</h2>
-      <div id="answerBox" class="answer-box">Click "Run Live Check &amp; Ask AI" or "Compute Rules Only (No AI Call)" to evaluate live Sheet overrides, Open-Meteo 3-day weather forecasts, and the stored 119,210-row summary.</div>
+      <h2>AI Planning Summary</h2>
+      <div id="answerBox" class="answer-box">Choose a target month and monthly rain/temperature outlook, then click "Generate Monthly Plan &amp; Ask AI".</div>
     </div>
   </div>
 
   <script>
-    const PRIORITY_POOL_CAP_EUR = 2500;
+    const MONTHLY_POOL_EUR = 2500;
     const MODEL_NAME = "gemini-3.5-flash-lite";
-
     const DEFAULT_SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdSqXzPcUYaiJtNxMo7jyf9A159i3BrJ8DDnXHHGwRqIJ9TUY1vs_0A6ULGzxEImnhC2w4nyZLTjCV/pub?gid=49409530&single=true&output=csv";
     const DEFAULT_PROXY_URL = "https://coastpromo-ai.alona-852.workers.dev";
 
     document.getElementById("sheetUrl").value = DEFAULT_SHEET_CSV;
     document.getElementById("proxyUrl").value = DEFAULT_PROXY_URL;
-    document.getElementById("geminiKey").value = "";
-
-    document.getElementById("sampleQ").addEventListener("change", (e) => {
-      if (e.target.value) document.getElementById("questionInput").value = e.target.value;
-    });
 
     function setStatus(msg, isErr = false) {
       const el = document.getElementById("statusText");
@@ -275,176 +264,90 @@
     function parseCSV(text) {
       const lines = text.trim().split(/\r?\n/).filter(Boolean);
       if (lines.length < 2) return [];
-      const headers = splitCSVLine(lines[0]).map(h => h.trim());
+      const headers = lines[0].split(",").map(h => h.trim());
       return lines.slice(1).map(line => {
-        const vals = splitCSVLine(line);
+        const vals = line.split(",");
         const obj = {};
         headers.forEach((h, i) => { obj[h] = (vals[i] ?? "").trim(); });
         return obj;
       });
     }
 
-    function splitCSVLine(line) {
-      const out = [];
-      let cur = "";
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-          else inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          out.push(cur);
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur);
-      return out;
-    }
-
     async function loadSummaryJSON() {
       const res = await fetch("./coastpromo_summary.json?t=" + Date.now());
-      if (!res.ok) throw new Error("Failed to load coastpromo_summary.json (HTTP " + res.status + ")");
+      if (!res.ok) throw new Error("Failed to load coastpromo_summary.json");
       return await res.json();
     }
 
-    async function loadSheetRows(rawUrl) {
-      const clean = (rawUrl || "").trim() || DEFAULT_SHEET_CSV;
-      if (!clean) throw new Error("Missing published Google Sheet CSV URL.");
-      const sep = clean.includes("?") ? "&" : "?";
-      const res = await fetch(`${clean}${sep}t=${Date.now()}`);
-      if (!res.ok) throw new Error("Failed to fetch Google Sheet CSV (HTTP " + res.status + ")");
-      const csvText = await res.text();
-      return parseCSV(csvText);
+    async function loadSheetRows() {
+      const sep = DEFAULT_SHEET_CSV.includes("?") ? "&" : "?";
+      const res = await fetch(`${DEFAULT_SHEET_CSV}${sep}t=${Date.now()}`);
+      if (!res.ok) throw new Error("Failed to load Google Sheet CSV");
+      return parseCSV(await res.text());
     }
 
-    async function fetchForecast3Day(lat, lon) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=precipitation_sum,temperature_2m_max&forecast_days=3&timezone=auto`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Open-Meteo error HTTP ${res.status}`);
-      const data = await res.json();
-      const rains = (data.daily?.precipitation_sum || []).map(Number);
-      const temps = (data.daily?.temperature_2m_max || []).map(Number);
-      const dates = data.daily?.time || [];
-      const maxRain = rains.length ? Math.max(...rains) : 0;
-      const maxTemp = temps.length ? Math.max(...temps) : 0;
-      return {
-        dates,
-        maxRain: Number(maxRain.toFixed(1)),
-        maxTemp: Number(maxTemp.toFixed(1)),
-        fetchedAt: new Date().toISOString()
-      };
-    }
-
-    function applyDecisionPolicy(rows, summary, forecasts) {
+    function buildMonthlyPlan(rows, summary, month, rainMm, maxTempC) {
       const segments = summary.segments || {};
-      const evaluated = rows.map((r, idx) => {
-        const segKey = r.segment || "Resort Hotel";
-        const segStats = segments[segKey] || { cancel_rate: 0.35, avg_adr: 100, p75_adr: 125, avg_lead_time: 100 };
-        const fc = forecasts[idx];
+      const monthCounts = summary.months || summary.monthly_bookings || {};
+      const monthVolume = monthCounts[month] ?? "N/A";
+
+      const items = rows.map(r => {
         const isSeaside = ["yes", "true", "1"].includes(String(r.is_seaside || "").toLowerCase());
+        const seg = r.segment || "Resort Hotel";
+        const stats = segments[seg] || { cancel_rate: 0.35, p75_adr: 125 };
+        const reqBudget = Number(r.budget_override || r.weekly_promo_budget_eur || 0);
 
-        const hasRainOverride = r.rain_override_mm !== "" && !Number.isNaN(Number(r.rain_override_mm));
-        const hasBudgetOverride = r.budget_override !== "" && !Number.isNaN(Number(r.budget_override));
+        let promo = "Standard Monthly Push";
+        let rationale = `Balanced outlook (${rainMm} mm rain, ${maxTempC}°C max).`;
 
-        const effectiveRainMm = hasRainOverride ? Number(r.rain_override_mm) : fc.maxRain;
-        const baseBudget = hasBudgetOverride ? Number(r.budget_override) : Number(r.weekly_promo_budget_eur || 0);
-
-        let recommendation = "Standard Campaign";
-        let reason = "";
-
-        if (isSeaside && effectiveRainMm < 2.0 && fc.maxTemp >= 14.0) {
-          recommendation = "Coastal Escape Push";
-          reason = `Seaside property with dry/mild 3-day forecast (peak rain ${effectiveRainMm} mm < 2.0 mm, max temp ${fc.maxTemp}°C >= 14°C).`;
-        } else if (effectiveRainMm >= 5.0) {
-          recommendation = "Rain-Safe / Indoor & Value Push";
-          reason = `Wet 3-day forecast (peak rain ${effectiveRainMm} mm >= 5.0 mm); shift to weather-resilient messaging (${r.notes || "indoor/value angle"}).`;
-        } else {
-          recommendation = "Standard Campaign";
-          reason = `Moderate conditions (peak rain ${effectiveRainMm} mm, max temp ${fc.maxTemp}°C, seaside=${isSeaside ? "yes" : "no"}).`;
+        if (isSeaside && rainMm < 2.0 && maxTempC >= 14.0) {
+          promo = "Coastal Escape Push";
+          rationale = `Dry & mild seaside month (${rainMm} mm < 2 mm, ${maxTempC}°C >= 14°C).`;
+        } else if (rainMm >= 5.0) {
+          promo = "Rain-Safe / Indoor & Value Push";
+          rationale = `Higher rain outlook (${rainMm} mm >= 5 mm); focus on ${r.notes || "indoor & value offers"}.`;
         }
 
         return {
           property_id: r.property_id,
           property_name: r.property_name,
-          segment: segKey,
-          is_seaside: isSeaside ? "yes" : "no",
-          notes: r.notes || "",
-          hasRainOverride,
-          hasBudgetOverride,
-          liveMaxRainMm: fc.maxRain,
-          effectiveRainMm,
-          maxTempC: fc.maxTemp,
-          forecastDates: fc.dates.join(" to "),
-          cancelRate: Number(segStats.cancel_rate),
-          p75Adr: Number(segStats.p75_adr),
-          requestedBudgetEur: baseBudget,
-          allocatedBudgetEur: 0,
-          allocationNote: "Not drawing from Coastal Escape priority pool",
-          recommendation,
-          reason
+          segment: seg,
+          isSeaside,
+          promo,
+          rationale,
+          reqBudget,
+          allocBudget: 0,
+          cancelRate: Number(stats.cancel_rate || 0)
         };
       });
 
-      let remainingPool = PRIORITY_POOL_CAP_EUR;
-      const coastalCandidates = evaluated
-        .filter(item => item.recommendation === "Coastal Escape Push")
-        .sort((a, b) => {
-          if (a.cancelRate !== b.cancelRate) return a.cancelRate - b.cancelRate;
-          if (b.requestedBudgetEur !== a.requestedBudgetEur) return b.requestedBudgetEur - a.requestedBudgetEur;
-          return String(a.property_id).localeCompare(String(b.property_id));
-        });
+      let poolLeft = MONTHLY_POOL_EUR;
+      const eligible = items
+        .filter(x => x.promo === "Coastal Escape Push")
+        .sort((a, b) => a.cancelRate - b.cancelRate || b.reqBudget - a.reqBudget);
 
-      for (const item of coastalCandidates) {
-        if (remainingPool <= 0) {
-          item.allocatedBudgetEur = 0;
-          item.allocationNote = "Pool exhausted (€0 left of €2,500 cap)";
-        } else if (item.requestedBudgetEur <= remainingPool) {
-          item.allocatedBudgetEur = item.requestedBudgetEur;
-          remainingPool -= item.requestedBudgetEur;
-          item.allocationNote = `Funded in full (€${remainingPool} pool remaining)`;
-        } else {
-          item.allocatedBudgetEur = remainingPool;
-          item.allocationNote = `Partially funded from remaining €${remainingPool} pool`;
-          remainingPool = 0;
-        }
+      for (const item of eligible) {
+        if (poolLeft <= 0) break;
+        const take = Math.min(item.reqBudget, poolLeft);
+        item.allocBudget = take;
+        poolLeft -= take;
       }
 
-      return {
-        evaluated,
-        poolCapEur: PRIORITY_POOL_CAP_EUR,
-        poolUsedEur: PRIORITY_POOL_CAP_EUR - remainingPool,
-        poolRemainingEur: remainingPool
-      };
+      return { month, rainMm, maxTempC, monthVolume, items, poolCap: MONTHLY_POOL_EUR, poolRemaining: poolLeft };
     }
 
-    function renderPlan(plan) {
-      document.getElementById("runMeta").textContent =
-        `Evaluated ${plan.evaluated.length} properties at ${new Date().toLocaleString()} (Live Sheet CSV + Open-Meteo + coastpromo_summary.json).`;
+    function renderMonthlyPlan(plan) {
+      document.getElementById("planMeta").textContent =
+        `Planning for ${plan.month} | Expected rain: ${plan.rainMm} mm | Expected max temp: ${plan.maxTempC}°C | Historical bookings in ${plan.month}: ${plan.monthVolume} | Priority pool left: €${plan.poolRemaining} of €${plan.poolCap}`;
 
-      document.getElementById("poolSummary").innerHTML =
-        `<strong>Priority Pool Allocation:</strong> €${plan.poolUsedEur} allocated of €${plan.poolCapEur} cap (€${plan.poolRemainingEur} remaining) &bull; Tie-break: lower historical cancellation rate, then higher requested budget.`;
-
-      const rowsHtml = plan.evaluated.map(item => {
-        const pillClass = item.recommendation === "Coastal Escape Push"
-          ? "pill-coast"
-          : (item.recommendation.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
-        const rainTag = item.hasRainOverride
-          ? `<strong>${item.effectiveRainMm} mm</strong> <em>(override; live ${item.liveMaxRainMm} mm)</em>`
-          : `${item.effectiveRainMm} mm <em>(live)</em>`;
-        const budgetTag = item.hasBudgetOverride
-          ? `€${item.requestedBudgetEur} <em>(override)</em>`
-          : `€${item.requestedBudgetEur}`;
-
+      const body = plan.items.map(x => {
+        const cls = x.promo === "Coastal Escape Push" ? "pill-coast" : (x.promo.startsWith("Rain-Safe") ? "pill-rain" : "pill-std");
         return `
           <tr>
-            <td><strong>${item.property_id}</strong> — ${escapeHtml(item.property_name)}<br><span class="small">${escapeHtml(item.segment)} &bull; seaside: ${item.is_seaside}</span></td>
-            <td><span class="pill ${pillClass}">${escapeHtml(item.recommendation)}</span><br><span class="small">${escapeHtml(item.reason)}</span></td>
-            <td>Rain: ${rainTag}<br>Max Temp: ${item.maxTempC}°C<br><span class="small">Window: ${escapeHtml(item.forecastDates)}</span></td>
-            <td>Req: ${budgetTag}<br><strong>Alloc: €${item.allocatedBudgetEur}</strong><br><span class="small">${escapeHtml(item.allocationNote)}</span></td>
-            <td><span class="small">Cancel: ${(item.cancelRate * 100).toFixed(1)}% &bull; P75 ADR: €${item.p75Adr}<br>Notes: ${escapeHtml(item.notes || "—")}</span></td>
+            <td><strong>${esc(x.property_id)}</strong> — ${esc(x.property_name)}<br><span class="small">${esc(x.segment)}</span></td>
+            <td><span class="pill ${cls}">${esc(x.promo)}</span></td>
+            <td>${esc(x.rationale)}</td>
+            <td>Req: €${x.reqBudget}<br><strong>Alloc: €${x.allocBudget}</strong></td>
           </tr>
         `;
       }).join("");
@@ -454,121 +357,54 @@
           <thead>
             <tr>
               <th>Property</th>
-              <th>Recommendation &amp; Policy Reason</th>
-              <th>Weather &amp; Source Dates</th>
-              <th>Promo Budget (€)</th>
-              <th>Big-Data &amp; Sheet Context</th>
+              <th>Monthly Promo</th>
+              <th>Planning Rationale</th>
+              <th>Budget (€)</th>
             </tr>
           </thead>
-          <tbody>${rowsHtml}</tbody>
+          <tbody>${body}</tbody>
         </table>
       `;
     }
 
-    function formatDeterministicAnswer(question, plan, summary) {
-      const q = question.toLowerCase();
-      const outOfScopeKeywords = ["contract", "vendor", "hr", "staff", "salary", "legal", "lawsuit", "insurance", "complaint", "room rate", "revenue management"];
-      if (outOfScopeKeywords.some(k => q.includes(k))) {
-        return [
-          "OUT OF SCOPE NOTICE: Questions about vendor contracts, HR/staffing, legal/insurance matters, individual guest complaints, or room pricing/revenue management are outside CoastPromo's scope and should be routed to the relevant department (Procurement, HR, Legal, Guest Relations, or Revenue Management).",
-          "",
-          "Human decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30)."
-        ].join("\n");
-      }
-
-      const lines = [
-        `Question: ${question}`,
-        `Sources: Live Google Sheet CSV, Open-Meteo 3-day forecast API, and coastpromo_summary.json (${summary.rows_after_filter} filtered hotel bookings).`,
-        `Priority Pool (€${plan.poolCapEur}): €${plan.poolUsedEur} allocated, €${plan.poolRemainingEur} remaining.`,
-        ""
-      ];
-      for (const item of plan.evaluated) {
-        lines.push(`- ${item.property_id} ${item.property_name}: ${item.recommendation} | Req €${item.requestedBudgetEur}, Alloc €${item.allocatedBudgetEur} | ${item.reason}`);
-      }
-      lines.push("");
-      lines.push("Human decision reminder: AI and weather models can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).");
-      return lines.join("\n");
+    async function askAI(question, plan, summary) {
+      const url = DEFAULT_PROXY_URL.replace(/\/+$/, "");
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: MODEL_NAME,
+          question,
+          computed_plan: plan,
+          historical_summary: summary
+        })
+      });
+      const raw = await res.text();
+      let data = {};
+      try { data = JSON.parse(raw); } catch (_) {}
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data.answer || data.text || raw;
     }
 
-    async function callBrain(question, plan, summary) {
-      const proxyUrl = ((document.getElementById("proxyUrl").value || "").trim() || DEFAULT_PROXY_URL).replace(/\/+$/, "");
-      const localKey = (document.getElementById("geminiKey").value || "").trim();
-
-      const payload = {
-        model: MODEL_NAME,
-        question,
-        computed_plan: plan,
-        historical_summary: summary
-      };
-
-      if (proxyUrl) {
-        const res = await fetch(proxyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const rawBody = await res.text();
-        let data = {};
-        try { data = JSON.parse(rawBody); } catch (_) {}
-        if (!res.ok) {
-          const detail = data.error || rawBody.slice(0, 200) || `HTTP ${res.status}`;
-          throw new Error(`Server AI endpoint error HTTP ${res.status} (${proxyUrl}): ${detail}`);
-        }
-        return data.answer || data.text || rawBody;
-      }
-
-      if (localKey) {
-        const prompt = [
-          "You are CoastPromo, a decision-support assistant for the Leisure & Hospitality Marketing Lead.",
-          "Use ONLY the computed plan and historical summary provided below. Do not invent numbers.",
-          "State sources and dates, respect rehearsal overrides, explain out-of-scope topics honestly if asked, and end with the human-decision reminder.",
-          `Question: ${question}`,
-          `Computed Plan: ${JSON.stringify(plan)}`,
-          `Historical Summary: ${JSON.stringify(summary)}`
-        ].join("\n\n");
-
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(localKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        if (!res.ok) throw new Error(`Gemini API error HTTP ${res.status}`);
-        const data = await res.json();
-        return data.candidates?.[0]?.content?.parts?.[0]?.text || "No text returned from model.";
-      }
-
-      return formatDeterministicAnswer(question, plan, summary);
-    }
-
-    async function runPipeline(useAI) {
+    async function runMonthly(useAI) {
+      const month = document.getElementById("targetMonth").value;
+      const rainMm = Number(document.getElementById("monthlyRain").value || 0);
+      const maxTempC = Number(document.getElementById("monthlyTemp").value || 0);
       const question = document.getElementById("questionInput").value.trim();
-      if (!question) {
-        setStatus("Please enter a question.", true);
-        return;
-      }
 
       try {
-        setStatus("Loading summary, live Google Sheet CSV, and Open-Meteo forecasts...");
-        const [summary, rows] = await Promise.all([
-          loadSummaryJSON(),
-          loadSheetRows(document.getElementById("sheetUrl").value)
-        ]);
-        if (!rows.length) throw new Error("Google Sheet returned 0 property rows.");
-
-        const forecasts = [];
-        for (const r of rows) {
-          forecasts.push(await fetchForecast3Day(r.lat, r.lon));
-        }
-
-        const plan = applyDecisionPolicy(rows, summary, forecasts);
-        renderPlan(plan);
+        setStatus("Building monthly plan...");
+        const [summary, rows] = await Promise.all([loadSummaryJSON(), loadSheetRows()]);
+        const plan = buildMonthlyPlan(rows, summary, month, rainMm, maxTempC);
+        renderMonthlyPlan(plan);
 
         if (useAI) {
-          setStatus("Calling AI explanation layer...");
-          const aiText = await callBrain(question, plan, summary);
+          setStatus("Asking AI...");
+          const aiText = await askAI(question, plan, summary);
           document.getElementById("answerBox").textContent = aiText;
         } else {
-          document.getElementById("answerBox").textContent = formatDeterministicAnswer(question, plan, summary);
+          document.getElementById("answerBox").textContent =
+            `Monthly plan for ${month} (${rainMm} mm rain, ${maxTempC}°C max temp) generated.\n\nHuman decision reminder: AI and weather forecasts can make mistakes; the Leisure & Hospitality Marketing Lead makes the final promotional decision (target sign-off: 10:30).`;
         }
         setStatus("Done.");
       } catch (err) {
@@ -577,16 +413,12 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    document.getElementById("btnAsk").addEventListener("click", () => runPipeline(true));
-    document.getElementById("btnRulesOnly").addEventListener("click", () => runPipeline(false));
+    document.getElementById("btnAsk").addEventListener("click", () => runMonthly(true));
+    document.getElementById("btnRulesOnly").addEventListener("click", () => runMonthly(false));
   </script>
 </body>
 </html>
