@@ -246,10 +246,10 @@
     const MODEL_NAME = "gemini-2.5-flash-lite";
 
     const DEFAULT_SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdSqXzPcUYaiJtNxMo7jyf9A159i3BrJ8DDnXHHGwRqIJ9TUY1vs_0A6ULGzxEImnhC2w4nyZLTjCV/pub?gid=49409530&single=true&output=csv";
-    const DEFAULT_PROXY_URL = "";
+    const DEFAULT_PROXY_URL = "https://coastpromo-ai.alona-852.workers.dev";
 
     document.getElementById("sheetUrl").value = DEFAULT_SHEET_CSV || localStorage.getItem("coastpromo_sheet_csv") || "";
-    document.getElementById("proxyUrl").value = localStorage.getItem("coastpromo_proxy_url") || DEFAULT_PROXY_URL;
+    document.getElementById("proxyUrl").value = DEFAULT_PROXY_URL || localStorage.getItem("coastpromo_proxy_url") || "";
     document.getElementById("geminiKey").value = localStorage.getItem("coastpromo_local_key") || "";
 
     document.getElementById("sampleQ").addEventListener("change", (e) => {
@@ -488,7 +488,7 @@
     }
 
     async function callBrain(question, plan, summary) {
-      const proxyUrl = document.getElementById("proxyUrl").value.trim();
+      const proxyUrl = document.getElementById("proxyUrl").value.trim() || DEFAULT_PROXY_URL;
       const localKey = document.getElementById("geminiKey").value.trim();
       if (proxyUrl) localStorage.setItem("coastpromo_proxy_url", proxyUrl);
       if (localKey) localStorage.setItem("coastpromo_local_key", localKey);
