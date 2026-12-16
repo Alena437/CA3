@@ -1,0 +1,23 @@
+{
+  "source_dataset": "hotel_bookings.csv (Kaggle: jessemostipak/hotel-booking-demand)",
+  "rows_before_filter": 119390,
+  "rows_after_filter": 119210,
+  "segments": {
+    "City Hotel": {
+      "bookings": 79163,
+      "cancel_rate": 0.4179,
+      "avg_adr": 105.5032,
+      "p75_adr": 126.0,
+      "avg_lead_time": 109.8841,
+      "weekend_heavy_share": 0.1256
+    },
+    "Resort Hotel": {
+      "bookings": 40047,
+      "cancel_rate": 0.2777,
+      "avg_adr": 94.9831,
+      "p75_adr": 125.0,
+      "avg_lead_time": 92.6938,
+      "weekend_heavy_share": 0.0878
+    }
+  }
+}
