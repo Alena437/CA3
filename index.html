@@ -6,104 +6,153 @@
   <title>CoastPromo — Hotel Weather &amp; Promo Decision Support</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
+      --bg-overlay: linear-gradient(180deg, rgba(7, 28, 44, 0.72) 0%, rgba(12, 46, 70, 0.62) 45%, rgba(241, 247, 251, 0.94) 100%);
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #0f172a;
       --muted: #475569;
-      --line: #dbe3ee;
-      --accent: #0369a1;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
       --ok-bg: #dcfce7;
       --ok-ink: #166534;
       --warn-bg: #fef3c7;
       --warn-ink: #92400e;
-      --neutral-bg: #f1f5f9;
+      --neutral-bg: #e2e8f0;
       --neutral-ink: #334155;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      min-height: 100vh;
+      background-color: #0c2e46;
+      background-image:
+        var(--bg-overlay),
+        url("https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 28px 16px 60px;
     }
     .banner {
-      background: #fffbeb;
+      background: rgba(255, 251, 235, 0.95);
       border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
       color: #78350f;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
       font-size: 0.92rem;
       margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
     .card {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(7, 28, 44, 0.14);
     }
-    h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .badge-brand {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; color: #0c2e46; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: #0c2e46; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 4px; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 12px;
     }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
     input[type="text"], input[type="password"], select, textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.95rem;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(2, 132, 199, 0.25);
+      border-color: var(--accent);
     }
     textarea { min-height: 76px; resize: vertical; }
     .row-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
       align-items: center;
     }
     button {
       border: 0;
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 9px;
+      padding: 10px 15px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
     }
+    button:active { transform: scale(0.99); }
     .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.8); color: var(--muted); border: 1px solid var(--line); }
+    .table-scroll { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
       margin-top: 10px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
     }
     th, td {
-      border: 1px solid var(--line);
-      padding: 8px 9px;
+      border: 1px solid #e2e8f0;
+      padding: 9px 10px;
       text-align: left;
       vertical-align: top;
     }
-    th { background: #f8fafc; font-weight: 700; }
+    th { background: #f0f9ff; color: #0c2e46; font-weight: 700; }
+    tr:hover td { background: #f8fafc; }
     .pill {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+      margin-bottom: 4px;
     }
     .pill-coast { background: var(--ok-bg); color: var(--ok-ink); }
     .pill-rain { background: var(--warn-bg); color: var(--warn-ink); }
@@ -111,7 +160,7 @@
     .answer-box {
       white-space: pre-wrap;
       background: #f8fafc;
-      border: 1px solid var(--line);
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 14px;
       font-size: 0.94rem;
@@ -127,9 +176,14 @@
     </div>
 
     <div class="card">
-      <h1>CoastPromo — Hotel Weather &amp; Promo Decision Support</h1>
-      <div class="meta">
-        Seat: Leisure &amp; Hospitality Marketing Lead &bull; Big Data: <code>coastpromo_summary.json</code> (119,210 hotel bookings) &bull; Live Forecast: Open-Meteo &bull; Sheet: Live CSV
+      <div class="hero-header">
+        <div>
+          <span class="badge-brand">Coastal &amp; City Hospitality</span>
+          <h1>CoastPromo — Hotel Weather &amp; Promo Decision Support</h1>
+          <div class="meta">
+            Seat: Leisure &amp; Hospitality Marketing Lead &bull; Big Data: <code>coastpromo_summary.json</code> (119,210 hotel bookings) &bull; Live Forecast: Open-Meteo &bull; Sheet: Live CSV
+          </div>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -178,7 +232,7 @@
       <h2>Computed Decision Policy Plan &amp; Working</h2>
       <div id="runMeta" class="small">No run executed yet.</div>
       <div id="poolSummary" class="meta" style="margin-top: 6px;"></div>
-      <div id="tableWrap"></div>
+      <div id="tableWrap" class="table-scroll"></div>
     </div>
 
     <div class="card">
